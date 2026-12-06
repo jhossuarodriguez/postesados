@@ -32,6 +32,9 @@ const turnstileSiteKey = import.meta.env.TURNSTILE_SITE_KEY;
                             <p class="text-sm leading-relaxed text-gray-700">
                                 {companyContact.address.label}
                             </p>
+                            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+                                {companyContact.hours.label}
+                            </p>
                             <a
                                 href={companyContact.address.href}
                                 target="_blank"

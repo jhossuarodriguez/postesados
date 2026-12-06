@@ -7,7 +7,9 @@ export interface CompanyStat {
 export const companyContact = {
     heading: "Oficina",
     address: {
-        label: "Santo Domingo, República Dominicana",
+        label: "Calle del Seminario #60, Piantini, Piso 3, Local 15, Santo Domingo, República Dominicana",
+        street: "Calle del Seminario #60, Piantini, Piso 3, Local 15",
+        postalCode: "10148",
         href: "https://maps.app.goo.gl/hDjzE76zwmDkEnJVA",
     },
     phones: [
@@ -15,6 +17,13 @@ export const companyContact = {
         { label: "(809) 518-9910", href: "tel:+18095189910" },
     ],
     email: { label: "postesados@gmail.com", href: "mailto:postesados@gmail.com" },
+    whatsapp: { phone: "+18096924277", href: "https://wa.me/18096924277" },
+    hours: {
+        label: "Lunes a sábado, de 8:00 a.m. a 6:00 p.m.",
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "08:00",
+        closes: "18:00",
+    },
 };
 
 export const companyStats: CompanyStat[] = [

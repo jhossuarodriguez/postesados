@@ -27,8 +27,7 @@ export interface Breadcrumb {
 }
 
 export const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "@id": ORGANIZATION_ID,
     name: "Postesados JHP, S.R.L.",
     alternateName: "Postesados JHP",
@@ -37,10 +36,36 @@ export const organizationSchema = {
     image: `${SITE_URL}/images/og-postesados.jpg`,
     email: companyContact.email.label,
     telephone: companyContact.phones[0].href.replace("tel:", ""),
+    contactPoint: [
+        ...companyContact.phones.map((phone) => ({
+            "@type": "ContactPoint",
+            telephone: phone.href.replace("tel:", ""),
+            contactType: "customer service",
+            areaServed: "DO",
+            availableLanguage: "es",
+        })),
+        {
+            "@type": "ContactPoint",
+            name: "WhatsApp",
+            telephone: companyContact.whatsapp.phone,
+            url: companyContact.whatsapp.href,
+            contactType: "customer service",
+            areaServed: "DO",
+            availableLanguage: "es",
+        },
+    ],
     address: {
         "@type": "PostalAddress",
+        streetAddress: companyContact.address.street,
         addressLocality: "Santo Domingo",
+        postalCode: companyContact.address.postalCode,
         addressCountry: "DO",
+    },
+    openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: companyContact.hours.days,
+        opens: companyContact.hours.opens,
+        closes: companyContact.hours.closes,
     },
     areaServed: {
         "@type": "Country",

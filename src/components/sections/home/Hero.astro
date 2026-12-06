@@ -2,6 +2,7 @@
 import Container from "@/components/layout/Container.astro";
 import HeroCarousel from "@/components/sections/home/HeroCarousel.astro";
 import { heroSlides } from "@/data/home";
+import { companyContact } from "@/data/company";
 import { getImage } from "astro:assets";
 import heroPhoto from "@/assets/images/hero/hero-poster.avif";
 
@@ -12,6 +13,7 @@ const poster = await getImage({
     format: "avif",
     quality: 45,
 });
+const mainPhone = companyContact.phones[0];
 ---
 
 <section
@@ -54,6 +56,18 @@ const poster = await getImage({
                 Transformamos el concreto en soluciones eficientes, seguras y
                 duraderas.
             </h1>
+            <p class="mt-6 font-general-sans text-lg font-normal leading-relaxed tracking-normal text-white/90 md:text-xl">
+                Hormigón pretensado, postensado y armado para infraestructura y
+                edificación en República Dominicana.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3 text-sm font-bold tracking-normal">
+                <a href="/contact" class="inline-flex min-h-12 items-center rounded-full bg-white px-5 py-3 text-primary hover:bg-gray-100">
+                    Solicitar cotización
+                </a>
+                <a href={mainPhone.href} class="inline-flex min-h-12 items-center rounded-full border border-white/60 px-5 py-3 text-white hover:bg-white/10">
+                    Llamar {mainPhone.label}
+                </a>
+            </div>
         </header>
 
         <div class="w-full min-w-0 lg:flex-[1.15] lg:self-center">

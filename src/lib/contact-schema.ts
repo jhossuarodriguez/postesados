@@ -5,12 +5,15 @@ const personName = z.string("Escribe un nombre válido.")
     .max(60, "No puede superar 60 caracteres.")
     .regex(/^[\p{L}\p{M}' -]*$/u, "Utiliza únicamente letras, espacios, apóstrofes o guiones.");
 
-export const CONTACT_TOPICS = ["postensado", "pretensado", "prefabricados", "suministros", "otro"] as const;
+export const CONTACT_TOPICS = ["postensado", "pretensado", "prefabricados", "puentes", "losas", "proteccion-costera", "suministros", "otro"] as const;
 
 export const contactTopicLabels: Record<(typeof CONTACT_TOPICS)[number], string> = {
     postensado: "Postensado",
     pretensado: "Pretensado",
     prefabricados: "Prefabricados",
+    puentes: "Puentes y viaductos",
+    losas: "Losas postensadas",
+    "proteccion-costera": "Protección costera",
     suministros: "Suministro de materiales",
     otro: "Otra consulta",
 };
