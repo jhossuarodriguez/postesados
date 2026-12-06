@@ -14,7 +14,9 @@ export const companyContact = {
         // Búsqueda por dirección: la ficha de Google de la empresa aún no es pública.
         href: "https://www.google.com/maps/search/?api=1&query=Calle+del+Seminario+60%2C+Piantini%2C+Santo+Domingo",
     },
+    // El primero es el principal (el de la ficha de Google): lo usan el header, el hero y el schema.
     phones: [
+        { label: "(809) 692-4277", href: "tel:+18096924277" },
         { label: "(809) 222-5652", href: "tel:+18092225652" },
         { label: "(809) 518-9910", href: "tel:+18095189910" },
     ],

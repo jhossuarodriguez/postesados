@@ -36,8 +36,7 @@ export const organizationSchema = {
     logo: `${SITE_URL}/images/logo-postesados.webp`,
     image: `${SITE_URL}/images/og-postesados.jpg`,
     email: companyContact.email.label,
-    // El teléfono principal de la ficha de Google es el mismo número del WhatsApp.
-    telephone: companyContact.whatsapp.phone,
+    telephone: companyContact.phones[0].href.replace("tel:", ""),
     contactPoint: [
         ...companyContact.phones.map((phone) => ({
             "@type": "ContactPoint",
