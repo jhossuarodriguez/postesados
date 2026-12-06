@@ -27,20 +27,47 @@ export interface Breadcrumb {
 }
 
 export const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "@id": ORGANIZATION_ID,
-    name: "Postesados JHP, S.R.L.",
+    name: "Postesados SRL",
     alternateName: "Postesados JHP",
+    description: "Postesados JHP ofrece soluciones de ingeniería estructural en hormigón pretensado, postensado y armado. Fabricamos elementos prefabricados, suministramos sistemas de presfuerzo y ejecutamos tensado, inyección y montaje para proyectos de edificaciones, puentes e infraestructura en República Dominicana.",
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-postesados.webp`,
     image: `${SITE_URL}/images/og-postesados.jpg`,
     email: companyContact.email.label,
     telephone: companyContact.phones[0].href.replace("tel:", ""),
+    contactPoint: [
+        ...companyContact.phones.map((phone) => ({
+            "@type": "ContactPoint",
+            telephone: phone.href.replace("tel:", ""),
+            contactType: "customer service",
+            areaServed: "DO",
+            availableLanguage: "es",
+        })),
+        {
+            "@type": "ContactPoint",
+            name: "WhatsApp",
+            telephone: companyContact.whatsapp.phone,
+            url: companyContact.whatsapp.href,
+            contactType: "customer service",
+            areaServed: "DO",
+            availableLanguage: "es",
+        },
+    ],
     address: {
         "@type": "PostalAddress",
+        streetAddress: companyContact.address.street,
         addressLocality: "Santo Domingo",
+        addressRegion: companyContact.address.region,
+        postalCode: companyContact.address.postalCode,
         addressCountry: "DO",
+    },
+    openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: companyContact.hours.days,
+        opens: companyContact.hours.opens,
+        closes: companyContact.hours.closes,
     },
     areaServed: {
         "@type": "Country",

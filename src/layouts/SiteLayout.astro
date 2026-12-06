@@ -1,6 +1,7 @@
 ---
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
+import WhatsAppButton from "@/components/layout/WhatsAppButton.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { ComponentProps } from "astro/types";
 import { pageDetails } from "@/data/seo";
@@ -21,4 +22,5 @@ const defaultBreadcrumbs = label ? [{ name: "Inicio", path: "/" }, { name: label
 		<slot />
 	</main>
 	<Footer />
+	<WhatsAppButton />
 </Layout>

@@ -2,10 +2,12 @@
 import { Image } from "astro:assets";
 import Menu from "@/assets/icons/Menu.svg";
 import MoveRight from "@/assets/icons/MoveRight.svg";
+import Phone from "@/assets/icons/Phone.svg";
 import X from "@/assets/icons/XButton.svg";
 import logoPostesados from "@/assets/images/branding/logo-postesados.webp";
 import Container from "@/components/layout/Container.astro";
 import { navItems } from "@/data/navigation";
+import { companyContact } from "@/data/company";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 // "Servicios" queda marcado también dentro de /servicios/algo.
@@ -64,6 +66,13 @@ const isActive = (href: string) =>
             </div>
 
             <div class="flex items-center gap-2">
+                <a
+                    href={companyContact.phones[0].href}
+                    class="flex size-12 items-center justify-center rounded-full bg-quaternary text-white opacity-80 hover:opacity-100 lg:hidden"
+                    aria-label={`Llamar al ${companyContact.phones[0].label}`}
+                >
+                    <Phone aria-hidden="true" class="size-5" />
+                </a>
                 <a
                     href="/contact"
                     id="contact-button"

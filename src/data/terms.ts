@@ -12,7 +12,7 @@ export interface NumberedTermsItem extends TermsItem {
 export const termsPrinciples: NumberedTermsItem[] = [
     { number: "01", title: "Aceptación de los Términos", description: "Al acceder y utilizar este sitio web, usted acepta cumplir con estos términos y condiciones de uso. Si no está de acuerdo con alguna parte de estos términos, le solicitamos que no utilice nuestro sitio." },
     { number: "02", title: "Uso del Sitio Web", description: "Este sitio web es para uso informativo y de contacto comercial. Usted se compromete a utilizarlo de manera lícita, sin interferir con su funcionamiento ni intentar acceder a áreas restringidas sin autorización." },
-    { number: "03", title: "Propiedad Intelectual", description: "Todo el contenido de este sitio, incluyendo textos, imágenes, logotipos, diseños y material gráfico, es propiedad de Postesados JHP, S.R.L. y está protegido por las leyes de propiedad intelectual." },
+    { number: "03", title: "Propiedad Intelectual", description: "Todo el contenido de este sitio, incluyendo textos, imágenes, logotipos, diseños y material gráfico, es propiedad de Postesados SRL y está protegido por las leyes de propiedad intelectual." },
     { number: "04", title: "Limitación de Responsabilidad", description: "La información proporcionada en este sitio es de carácter general. Postesados JHP no garantiza la exactitud completa del contenido y no será responsable por daños derivados del uso de esta información." },
 ];
 

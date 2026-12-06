@@ -20,6 +20,14 @@ export interface FeaturedProject extends Project {
     description: string;
 }
 
+// Servicio al que enlaza cada categoría. "Cimentación" no tiene página de servicio propia.
+export const categoryServicePaths: Record<string, string> = {
+    Puentes: "/servicios/puentes",
+    Prefabricados: "/servicios/prefabricados",
+    Infraestructura: "/servicios/infraestructura",
+    Suministro: "/servicios/suministro",
+};
+
 export const featuredProjects: FeaturedProject[] = [
     {
         image: imgEncofrado,

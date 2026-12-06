@@ -1,7 +1,7 @@
 ---
 import Container from "@/components/layout/Container.astro";
 import { Image } from "astro:assets";
-import { projects } from "@/data/projects";
+import { categoryServicePaths, projects } from "@/data/projects";
 ---
 
 <Container class="pb-16 md:pb-24">
@@ -10,7 +10,10 @@ import { projects } from "@/data/projects";
         data-reveal-children
     >
         {
-            projects.map((project) => (
+            projects.map((project) => {
+                const servicePath = categoryServicePaths[project.category];
+                const CategoryBadge = servicePath ? "a" : "span";
+                return (
                 <div class="group/card relative overflow-hidden h-72 md:h-80">
                     <Image
                         src={project.image}
@@ -25,15 +28,16 @@ import { projects } from "@/data/projects";
                     />
                     <div class="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
                     <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6">
-                        <span class="inline-block text-xs font-bold text-primary bg-white px-3 py-1.5 rounded-full mb-3">
+                        <CategoryBadge href={servicePath} class="inline-block text-xs font-bold text-primary bg-white px-3 py-1.5 rounded-full mb-3">
                             {project.category}
-                        </span>
+                        </CategoryBadge>
                         <h3 class="text-white text-lg md:text-xl font-bold leading-snug">
                             {project.title}
                         </h3>
                     </div>
                 </div>
-            ))
+                );
+            })
         }
     </div>
 </Container>

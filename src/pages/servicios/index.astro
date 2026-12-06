@@ -10,8 +10,8 @@ import { services } from "@/data/services";
 import { ORGANIZATION_ID } from "@/data/seo";
 
 const schema = {
-    "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": new URL("/servicios#lista", Astro.site).href,
     name: "Servicios y productos de Postesados JHP",
     itemListElement: services.map((service, index) => ({
         "@type": "ListItem",
@@ -29,8 +29,8 @@ const schema = {
 ---
 
 <SiteLayout
-    title="Servicios y productos | Postesados JHP"
-    description="Diseño, fabricación y suministro de hormigón pretensado, postensado y armado, prefabricados, tensado e inyección de lechada."
+    title="Servicios de hormigón pretensado y postensado | Postesados JHP"
+    description="Diseño, fabricación y suministro de hormigón pretensado, postensado y armado, prefabricados, tensado e inyección de lechada en República Dominicana."
     schema={schema}
 >
     <InteriorHero
@@ -38,6 +38,7 @@ const schema = {
         imageAlt="Estructura de hormigón postensado ejecutada por Postesados JHP"
     >
         <Fragment slot="title">Servicios</Fragment>
+        <Fragment slot="subtitle">de hormigón pretensado, postensado y armado</Fragment>
         Diseñamos, fabricamos y suministramos soluciones de hormigón pretensado,
         postensado y armado, desde elementos prefabricados hasta instalación,
         tensado e inyección especializada.
