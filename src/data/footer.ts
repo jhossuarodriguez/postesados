@@ -23,7 +23,7 @@ export const footerSocialLinks: SocialLink[] = [
     {
         platform: "linkedIn",
         label: "LinkedIn de Postesados",
-        href: "https://www.linkedin.com/company/postesados-jhp/about/",
+        href: "https://www.linkedin.com/company/postesados-jhp/",
     },
 ];
 

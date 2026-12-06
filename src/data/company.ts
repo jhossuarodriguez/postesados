@@ -8,9 +8,11 @@ export const companyContact = {
     heading: "Oficina",
     address: {
         label: "Calle del Seminario #60, Piantini, Piso 3, Local 15, Santo Domingo, República Dominicana",
-        street: "Calle del Seminario #60, Piantini, Piso 3, Local 15",
+        street: "Calle del Seminario #60, casi esquina Avenida 27 de Febrero, Sector Piantini, Piso 3, Local 15",
+        region: "Distrito Nacional",
         postalCode: "10148",
-        href: "https://maps.app.goo.gl/hDjzE76zwmDkEnJVA",
+        // Búsqueda por dirección: la ficha de Google de la empresa aún no es pública.
+        href: "https://www.google.com/maps/search/?api=1&query=Calle+del+Seminario+60%2C+Piantini%2C+Santo+Domingo",
     },
     phones: [
         { label: "(809) 222-5652", href: "tel:+18092225652" },
@@ -19,7 +21,7 @@ export const companyContact = {
     email: { label: "postesados@gmail.com", href: "mailto:postesados@gmail.com" },
     whatsapp: { phone: "+18096924277", href: "https://wa.me/18096924277" },
     hours: {
-        label: "Lunes a sábado, de 8:00 a.m. a 6:00 p.m.",
+        label: "Lunes a sábado, de 8:00 a.m. a 6:00 p.m. Domingo cerrado.",
         days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         opens: "08:00",
         closes: "18:00",
