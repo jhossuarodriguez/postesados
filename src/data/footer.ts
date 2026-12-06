@@ -1,3 +1,5 @@
+import { services } from "@/data/services";
+
 export interface Link {
     label: string;
     href: string;
@@ -36,19 +38,13 @@ export const footerColumns: FooterColumn[] = [
     },
     {
         label: "Qué Hacemos",
-        links: [
-            { label: "Postensado", href: "/servicios/postesado" },
-            { label: "Pretensado", href: "/servicios/pretensado" },
-            { label: "Infraestructura Vial", href: "/servicios/infraestructura" },
-            { label: "Prefabricados", href: "/servicios/prefabricados" },
-            { label: "Suministro y Equipos", href: "/servicios/suministro" },
-        ],
+        // Todos los servicios: así ninguno depende de un único enlace interno.
+        links: services.map((service) => ({ label: service.title, href: `/servicios/${service.id}` })),
     },
     {
         label: "Proyectos",
         links: [
             { label: "Todos los Proyectos", href: "/proyectos" },
-            { label: "Puentes y Viaductos", href: "/servicios/puentes" },
         ],
     },
     {

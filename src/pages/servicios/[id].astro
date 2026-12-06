@@ -28,7 +28,7 @@ const relatedServices = services.filter((item) => service.related.includes(item.
 ---
 
 <SiteLayout
-    title={`${service.title} | Postesados JHP`}
+    title={`${service.title} en República Dominicana | Postesados JHP`}
     description={service.description}
     image={service.image}
     imageAlt={service.imageAlt}
@@ -42,7 +42,7 @@ const relatedServices = services.filter((item) => service.related.includes(item.
     <Container class="grid gap-12 py-16 lg:grid-cols-[2fr_1fr] lg:gap-20 lg:py-24">
         <div class="space-y-12">
             <section data-reveal-children>
-                <h2 class="text-3xl font-bold tracking-tight text-primary">Cómo funciona esta solución</h2>
+                <h2 class="text-3xl font-bold tracking-tight text-primary">{service.overviewHeading}</h2>
                 <p class="mt-6 font-general-sans text-lg leading-relaxed text-gray-700">{service.overview}</p>
             </section>
             <section data-reveal-children>

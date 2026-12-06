@@ -18,7 +18,7 @@ const { columns } = Astro.props;
                 {column.links.map((link) => (
                     <a
                         href={link.href}
-                        class="inline-flex items-center hover:underline underline-offset-4 decoration-white/50 text-sm leading-6"
+                        class="inline-flex min-h-11 items-center lg:min-h-0 hover:underline underline-offset-4 decoration-white/50 text-sm leading-6"
                     >
                         {link.label}
                     </a>

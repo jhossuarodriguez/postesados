@@ -1,7 +1,7 @@
 ---
 import Container from "@/components/layout/Container.astro";
 import { Image } from "astro:assets";
-import { featuredProjects } from "@/data/projects";
+import { categoryServicePaths, featuredProjects } from "@/data/projects";
 ---
 
 <Container class="py-16 md:py-24">
@@ -33,7 +33,10 @@ import { featuredProjects } from "@/data/projects";
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-children>
         {
-            featuredProjects.map((project) => (
+            featuredProjects.map((project) => {
+                const servicePath = categoryServicePaths[project.category];
+                const CategoryBadge = servicePath ? "a" : "span";
+                return (
                 <div class="group/card relative overflow-hidden h-96 md:h-120">
                     <Image
                         src={project.image}
@@ -48,9 +51,9 @@ import { featuredProjects } from "@/data/projects";
                     />
                     <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
                     <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                        <span class="inline-block text-xs font-bold text-primary bg-white px-3 py-1.5 rounded-full mb-3">
+                        <CategoryBadge href={servicePath} class="inline-block text-xs font-bold text-primary bg-white px-3 py-1.5 rounded-full mb-3">
                             {project.category}
-                        </span>
+                        </CategoryBadge>
                         <h3 class="text-white text-xl md:text-2xl font-bold leading-snug">
                             {project.title}
                         </h3>
@@ -59,7 +62,8 @@ import { featuredProjects } from "@/data/projects";
                         </p>
                     </div>
                 </div>
-            ))
+                );
+            })
         }
     </div>
 </Container>
