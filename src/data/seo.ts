@@ -29,8 +29,9 @@ export interface Breadcrumb {
 export const organizationSchema = {
     "@type": "LocalBusiness",
     "@id": ORGANIZATION_ID,
-    name: "Postesados JHP, S.R.L.",
+    name: "Postesados SRL",
     alternateName: "Postesados JHP",
+    description: "Postesados JHP ofrece soluciones de ingeniería estructural en hormigón pretensado, postensado y armado. Fabricamos elementos prefabricados, suministramos sistemas de presfuerzo y ejecutamos tensado, inyección y montaje para proyectos de edificaciones, puentes e infraestructura en República Dominicana.",
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-postesados.webp`,
     image: `${SITE_URL}/images/og-postesados.jpg`,
@@ -58,6 +59,7 @@ export const organizationSchema = {
         "@type": "PostalAddress",
         streetAddress: companyContact.address.street,
         addressLocality: "Santo Domingo",
+        addressRegion: companyContact.address.region,
         postalCode: companyContact.address.postalCode,
         addressCountry: "DO",
     },
